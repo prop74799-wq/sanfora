@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine Login</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff4d6d,#c9184a,#8b0000);
+    font-family:Arial;
+}
+
+/* صندوق الباسورد */
+.box{
+    position:relative;
+    background:rgba(255,255,255,0.15);
+    padding:40px;
+    width:300px;
+    text-align:center;
+    border-radius:25px;
+    color:white;
+    z-index:10;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+button{
+    margin-top:15px;
+    padding:10px;
+    width:100%;
+    border:none;
+    border-radius:10px;
+    background:#ff758f;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* القلوب */
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-10vh);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>💖 Enter Our Special Date 💖</h2>
+    <input type="password" id="password" placeholder="Enter password">
+    <button onclick="checkPassword()">Unlock 💕</button>
+</div>
+
+<script>
+
+function checkPassword(){
+    var pass = document.getElementById("password").value;
+
+    if(pass === "12/1"){
+        window.location.href = "page1.html";
+    }else{
+        alert("Wrong Password 💔");
+    }
+}
+
+function createHeart(){
+    var heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function(){
+        heart.remove();
+    },5000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>

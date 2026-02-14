@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>For My Love 💗</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#ff4d6d,#c9184a);
+    overflow:hidden;
+    font-family: Arial, sans-serif;
+    color:white;
+    text-align:center;
+}
+
+/* مشغل الصوت */
+audio{
+    margin-top:25px;
+}
+
+/* كارت الرسالة */
+.card{
+    position:relative;
+    width:85%;
+    max-width:500px;
+    margin:40px auto;
+    padding:30px;
+    background:rgba(255,255,255,0.15);
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    font-size:20px;
+    line-height:1.8;
+    z-index:5;
+}
+
+/* القلوب */
+.heart{
+    position:absolute;
+    top:-30px;
+    font-size:20px;
+    animation:fall linear infinite;
+    opacity:0.8;
+}
+
+@keyframes fall{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(110vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- الصوت -->
+<audio id="music" autoplay loop>
+    <source src="song.mp4" type="audio/mp4">
+</audio>
+
+<!-- الرسالة -->
+<div class="card">
+    <div id="text"></div>
+</div>
+
+<script>
+// تشغيل الصوت بعد أول تفاعل
+document.addEventListener("click", function(){
+    document.getElementById("music").play();
+},{ once:true });
+
+// الكتابة التدريجية
+var message = `
+  احلي صدفه كل عيد حب واحنا سوا واتمني تفضل اماني وسندي  
+  💗💗  ومتبعدش ولا حاجه تغيرك مهما حصل   💗💗
+
+     💗💗 كل سنه وانت معايا وجنبي 💗
+
+💗💗 بحبك 💗💗
+`;
+
+var i = 0;
+function typeText(){
+    if(i < message.length){
+        document.getElementById("text").innerHTML +=
+        message[i] === "\n" ? "<br>" : message[i];
+        i++;
+        setTimeout(typeText, 50);
+    }
+}
+typeText();
+
+// القلوب المتحركة
+function createHeart(){
+    var heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+    heart.style.animationDuration = (4 + Math.random()*4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{ heart.remove(); },8000);
+}
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
