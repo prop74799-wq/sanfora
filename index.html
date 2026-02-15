@@ -2,12 +2,13 @@
 <html>
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Valentine Login</title>
 
 <style>
 body{
     margin:0;
-    height:100vh;
+    min-height:100vh;
     overflow:hidden;
     display:flex;
     justify-content:center;
@@ -20,32 +21,52 @@ body{
 .box{
     position:relative;
     background:rgba(255,255,255,0.15);
-    padding:40px;
-    width:300px;
+    padding:35px;
+    width:90%;
+    max-width:320px;
     text-align:center;
     border-radius:25px;
     color:white;
     z-index:10;
 }
 
-input{
-    width:100%;
-    padding:10px;
-    border:none;
-    border-radius:10px;
-    margin-top:10px;
+h2{
+    font-size:22px;
+    margin-bottom:15px;
 }
 
+/* input */
+input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    margin-top:10px;
+    font-size:16px;
+}
+
+/* زرار */
 button{
-    margin-top:15px;
-    padding:10px;
+    margin-top:18px;
+    padding:12px;
     width:100%;
     border:none;
-    border-radius:10px;
+    border-radius:12px;
     background:#ff758f;
     color:white;
     font-weight:bold;
+    font-size:16px;
     cursor:pointer;
+}
+
+/* تكبير بسيط على الشاشات الصغيرة */
+@media (max-width:420px){
+    h2{
+        font-size:20px;
+    }
+    .box{
+        padding:30px;
+    }
 }
 
 /* القلوب */
@@ -77,10 +98,8 @@ button{
 </div>
 
 <script>
-
 function checkPassword(){
     var pass = document.getElementById("password").value;
-
     if(pass === "12/1"){
         window.location.href = "page1.html";
     }else{
@@ -90,21 +109,18 @@ function checkPassword(){
 
 function createHeart(){
     var heart = document.createElement("div");
-    heart.classList.add("heart");
+    heart.className = "heart";
     heart.innerHTML = "💖";
-
     heart.style.left = Math.random() * 100 + "vw";
     heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
-
     document.body.appendChild(heart);
 
     setTimeout(function(){
         heart.remove();
-    },5000);
+    }, 5000);
 }
 
 setInterval(createHeart,300);
-
 </script>
 
 </body>

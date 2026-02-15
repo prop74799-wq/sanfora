@@ -2,12 +2,13 @@
 <html lang="ar">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For My Love 💗</title>
 
 <style>
 body{
     margin:0;
-    height:100vh;
+    min-height:100vh;
     background:linear-gradient(135deg,#ff4d6d,#c9184a);
     overflow:hidden;
     font-family: Arial, sans-serif;
@@ -15,32 +16,43 @@ body{
     text-align:center;
 }
 
-/* مشغل الصوت */
-audio{
-    margin-top:25px;
+/* الفيديو */
+video{
+    width:90%;
+    max-width:360px;
+    margin-top:15px;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.4);
 }
 
 /* كارت الرسالة */
 .card{
-    position:relative;
-    width:85%;
-    max-width:500px;
-    margin:40px auto;
-    padding:30px;
-    background:rgba(255,255,255,0.15);
-    border-radius:25px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    width:90%;
+    max-width:380px;
+    margin:20px auto;
+    padding:22px;
+    background:rgba(255,255,255,0.18);
+    border-radius:22px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.35);
     backdrop-filter: blur(10px);
-    font-size:20px;
-    line-height:1.8;
+    font-size:18px;
+    line-height:1.9;
     z-index:5;
+}
+
+/* تكبير الخط على الشاشات الصغيرة */
+@media (max-width:420px){
+    .card{
+        font-size:19px;
+        line-height:2;
+    }
 }
 
 /* القلوب */
 .heart{
     position:absolute;
     top:-30px;
-    font-size:20px;
+    font-size:18px;
     animation:fall linear infinite;
     opacity:0.8;
 }
@@ -54,10 +66,10 @@ audio{
 
 <body>
 
-<!-- الصوت -->
-<audio id="music" autoplay loop>
-    <source src="song.mp4" type="audio/mp4">
-</audio>
+<!-- الفيديو -->
+<video id="video" autoplay muted loop playsinline>
+    <source src="song.mp4" type="video/mp4">
+</video>
 
 <!-- الرسالة -->
 <div class="card">
@@ -65,17 +77,19 @@ audio{
 </div>
 
 <script>
-// تشغيل الصوت بعد أول تفاعل
+// تشغيل الصوت بعد أول لمسة
 document.addEventListener("click", function(){
-    document.getElementById("music").play();
+    const v = document.getElementById("video");
+    v.muted = false;
+    v.play();
 },{ once:true });
 
 // الكتابة التدريجية
 var message = `
-  احلي صدفه كل عيد حب واحنا سوا واتمني تفضل اماني وسندي  
-  💗💗  ومتبعدش ولا حاجه تغيرك مهما حصل   💗💗
+احلي صدفه كل عيد حب واحنا سوا واتمني تفضل اماني وسندي 
+    💗💗  ومتبعدش ولا حاجه تغيرك مهما حصل 💗💗
 
-     💗💗 كل سنه وانت معايا وجنبي 💗
+  💗💗 كل سنه وانت معايا وجنبي   💗💗 
 
 💗💗 بحبك 💗💗
 `;
@@ -86,24 +100,24 @@ function typeText(){
         document.getElementById("text").innerHTML +=
         message[i] === "\n" ? "<br>" : message[i];
         i++;
-        setTimeout(typeText, 50);
+        setTimeout(typeText, 45);
     }
 }
 typeText();
 
-// القلوب المتحركة
+// قلوب نازلة
 function createHeart(){
     var heart = document.createElement("div");
     heart.className = "heart";
     heart.innerHTML = "💗";
     heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (15 + Math.random()*25) + "px";
+    heart.style.fontSize = (14 + Math.random()*22) + "px";
     heart.style.animationDuration = (4 + Math.random()*4) + "s";
     document.body.appendChild(heart);
 
     setTimeout(()=>{ heart.remove(); },8000);
 }
-setInterval(createHeart,300);
+setInterval(createHeart,350);
 </script>
 
 </body>
